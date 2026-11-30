@@ -94,6 +94,7 @@ CT_MP=mp0                # next free index
 
 4. Group, bind mount, restart:
    ```bash
+   # Skip the next two lines if CT_USER is empty (service runs as root)
    pct exec $CTID -- groupadd -g 10000 lxc_shares
    pct exec $CTID -- usermod -aG lxc_shares $CT_USER
    pct set $CTID -$CT_MP /mnt/lxc_shares/$SHARE,mp=/mnt/$SHARE,backup=0
@@ -110,7 +111,7 @@ CT_MP=mp0                # next free index
 
 - `x-systemd.automount` mounts on first access. After `daemon-reload` the automount unit may need one manual `systemctl start`; after a reboot systemd arms it itself.
 - The GUI cannot create bind mounts of host paths. Use `pct set`.
-- Root in the container needs no group, it owns the mount.
+- Root in the container needs no group, it owns the mount. If the check finds no user, everything runs as root: skip the group steps.
 - Docker in the container: add `--group-add 10000` (`group_add: [10000]` in compose). A host-side `usermod` does not apply.
 - `backup=0` keeps vzdump from backing up the NAS data with the container. `ro=1` makes the share read-only for that container.
 - Use the hostname only if the host resolves it (`getent hosts nas`), otherwise the IP.
