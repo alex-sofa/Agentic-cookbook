@@ -131,6 +131,17 @@ lxc.idmap: g 1001 101001 64535
 ```
 Add `root:1000:1` to `/etc/subuid` and `/etc/subgid`. Then mount on the host with `uid=1000,gid=1000`.
 
+## When to use a privileged LXC
+
+Rarely. A break-out from a privileged container gives root on the host, so Proxmox recommends unprivileged containers. Privileged is justified when:
+
+- the container runs a kernel NFS or Samba server,
+- the container must do kernel mounts itself and the host mount plus bind mount is not an option,
+- software needs capabilities that single `lxc.cap` or device settings cannot grant,
+- you import an existing container whose files are owned by real UIDs and do not want to shift them.
+
+These do **not** need privileges: Docker (`nesting=1`, `keyctl=1`), GPU passthrough (device nodes and GIDs), VPNs (TUN, see below) and NAS shares (this recipe). For agents that run untrusted code, use an unprivileged LXC, or a VM if a kernel feature is required.
+
 ## Privileged LXC
 
 A kernel mount is blocked by seccomp even with `pct set <CTID> -features mount=nfs\;cifs`. Use [rclone over FUSE](nas-share-rclone.md).
