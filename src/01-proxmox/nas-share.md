@@ -45,7 +45,7 @@ Add `root:1000:1` to `/etc/subuid` and `/etc/subgid`. Then use `HOST_UID=1000 na
 ```
 pct set <CTID> -features mount=nfs\;cifs
 ```
-Lifts the AppArmor block; mount inside the container as usual.
+Lifts the AppArmor block, but the seccomp filter can still block `mount()`. If it does, use [rclone over FUSE](nas-share-rclone.md).
 
 ## TUN in an unprivileged LXC (e.g. Tailscale)
 
