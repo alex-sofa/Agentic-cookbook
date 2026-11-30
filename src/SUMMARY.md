@@ -17,6 +17,8 @@
   - [Personal agent rules](03-agents/personal-rules.md)
   - [OpenCode permissions for MCP tools](03-agents/opencode-permissions.md)
   - [OpenCode Code Mode vs. direct MCP tool calls](03-agents/opencode-code-mode.md)
+- [Windows](04-windows/README.md)
+  - [Classic context menu in Windows 11](04-windows/classic-context-menu.md)
 
 ---
 
