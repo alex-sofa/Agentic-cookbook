@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Mount an SMB share on the Proxmox host and bind-mount it into an unprivileged LXC.
-# Usage: nas-mount.sh <CTID> <//NAS/share> [service-user|-] [mpN] [ro]
+# Usage: nas-mount.sh <CTID> <//NAS/share> [user|auto|-] [mpN] [ro]
+# user: container user to add to the group; default auto = first regular user (UID >= 1000); - = none
 # Run on the Proxmox host. Needs /root/.smbcred (username=, password=).
 set -euo pipefail
 
-CTID=${1:?CTID}; SHARE=${2:?//NAS/share}; CT_USER=${3:--}; MP=${4:-auto}; RO=${5:-}
+CTID=${1:?CTID}; SHARE=${2:?//NAS/share}; CT_USER=${3:-auto}; MP=${4:-auto}; RO=${5:-}
 NAME=$(basename "$SHARE")
 HOST_DIR=/mnt/lxc_shares/$NAME
 CT_GID=10000                      # group lxc_shares inside the container
@@ -24,7 +25,13 @@ ls "$HOST_DIR" >/dev/null   # triggers the mount
 
 # Group and service user inside the container
 pct exec "$CTID" -- sh -c "getent group lxc_shares >/dev/null || groupadd -g $CT_GID lxc_shares"
-[ "$CT_USER" = "-" ] || pct exec "$CTID" -- usermod -aG lxc_shares "$CT_USER"
+if [ "$CT_USER" = auto ]; then
+  CT_USER=$(pct exec "$CTID" -- getent passwd | awk -F: '$3>=1000 && $3<65534 {print $1; exit}')
+fi
+if [ -n "$CT_USER" ] && [ "$CT_USER" != "-" ]; then
+  pct exec "$CTID" -- usermod -aG lxc_shares "$CT_USER"
+  echo "Added $CT_USER to lxc_shares"
+fi
 
 # Bind mount: next free mpN unless given
 if [ "$MP" = auto ]; then

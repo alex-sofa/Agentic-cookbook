@@ -40,9 +40,10 @@ Container root is host UID 100000. Container group 10000 is host GID 110000. Mou
 Run on the Proxmox host. Prerequisite: `/root/.smbcred` (see below).
 
 ```
-nas-mount.sh <CTID> //<NAS-IP>/<share> [service-user|-] [mpN] [ro]
-nas-mount.sh 105 //nas/media jellyfin
-nas-mount.sh 105 //nas/media jellyfin mp1 ro
+nas-mount.sh <CTID> //<NAS-IP>/<share> [user|auto|-] [mpN] [ro]
+nas-mount.sh 105 //nas/media                  # user = first regular user in the CT
+nas-mount.sh 105 //nas/media jellyfin mp1 ro  # explicit user, mount point and read-only
+nas-mount.sh 105 //nas/media -                # no user (service runs as root)
 ```
 
 ```bash
@@ -54,7 +55,6 @@ nas-mount.sh 105 //nas/media jellyfin mp1 ro
 Set the variables once on the host:
 ```bash
 CTID=<CTID>
-SERVICE=<service>        # systemd unit, e.g. jellyfin
 SHARE=<share>
 CT_MP=mp0                # next free index
 ```
@@ -85,12 +85,11 @@ CT_MP=mp0                # next free index
    findmnt /mnt/lxc_shares/$SHARE      # cifs, uid=100000, gid=110000
    ```
 
-3. Checks. Find the service user and a free mount point index:
+3. Checks. Find the first regular user and a free mount point index:
    ```bash
    pct config $CTID | grep -E '^(mp[0-9]+|unprivileged|hostname)'
-   pct exec $CTID -- systemctl show -p User $SERVICE.service
-   pct exec $CTID -- ps -eo user,comm --sort=user | grep -v root
-   CT_USER=<service-user>
+   CT_USER=$(pct exec $CTID -- getent passwd | awk -F: '$3>=1000 && $3<65534 {print $1; exit}')
+   echo $CT_USER
    ```
 
 4. Group, bind mount, restart:
