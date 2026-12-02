@@ -37,7 +37,15 @@
    hf download jesdga/Qwen3.8-Flash-Next-Basalt Qwen3.8-FN-NVFP4-DQ6_K.basalt --local-dir models
    ```
 
+Another model, downloaded as a whole repository (custom model example):
+```bash
+hf download Shockem/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-Q8PLE-Basalt --local-dir models
+```
+Without a file name, `hf download` fetches every file in the repository.
+
 ## Notes
+
+- The custom model is from a third party. "Abliterated" models have their refusal behavior removed, so apply the same permission limits as for any untrusted model when an agent uses it.
 
 - `-DBASALT_MODELS` is required. Use `all`, or the ids of the models you want, for example `-DBASALT_MODELS=qwen4exp` ([building only some models](https://github.com/jesdga95/basalt/blob/main/docs/building.md#building-only-some-models)).
 - On Windows, add `-G Ninja` to the first `cmake` line and run it from an x64 VS 2022 prompt ([platforms](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md#building-on-windows)).
