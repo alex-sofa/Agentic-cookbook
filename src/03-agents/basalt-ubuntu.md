@@ -27,9 +27,13 @@
    ```
    The build produces `bin/basalt`, `bin/basalt-bench`, `bin/basalt-probe` and `bin/basalt-vision`.
 
-4. Install the Python requirements and download a model:
+4. Create a virtual environment, install the Python requirements and the Hugging Face CLI, then download a model:
    ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install --upgrade pip
    pip install -r requirements.txt
+   pip install "huggingface_hub[cli]"
    hf download jesdga/Qwen3.8-Flash-Next-Basalt Qwen3.8-FN-NVFP4-DQ6_K.basalt --local-dir models
    ```
 
@@ -38,7 +42,8 @@
 - `-DBASALT_MODELS` is required. Use `all`, or the ids of the models you want, for example `-DBASALT_MODELS=qwen4exp` ([building only some models](https://github.com/jesdga95/basalt/blob/main/docs/building.md#building-only-some-models)).
 - On Windows, add `-G Ninja` to the first `cmake` line and run it from an x64 VS 2022 prompt ([platforms](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md#building-on-windows)).
 - The `wget` URL contains the Ubuntu version (`ubuntu2604`). Use the matching folder for other releases.
-- Not tested here; the commands come from the Basalt README.
+- Run `source .venv/bin/activate` in every new shell before using `hf` or the Python tools.
+- Not tested here; the commands come from the Basalt README and your notes.
 
 ## References
 
