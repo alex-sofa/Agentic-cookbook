@@ -8,6 +8,7 @@
   - [Agent in a VM or an LXC?](01-proxmox/vm-vs-lxc.md)
   - [Mounting a NAS share](01-proxmox/nas-share.md)
   - [Mounting a NAS share in a privileged LXC with rclone](01-proxmox/nas-share-rclone.md)
+  - [Quick SMB mount, speed test and copy on the CLI](01-proxmox/nas-share-cli.md)
   - [Keeping host, containers and VMs updated](01-proxmox/updates.md)
 - [Networking](02-networking/README.md)
   - [Isolating an agent VM without VLANs](02-networking/isolation-without-vlans.md)
