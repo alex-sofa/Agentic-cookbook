@@ -128,23 +128,25 @@ Findings:
 
 ### Benchmark: `basalt-bench`, 64 GB @ 5600
 
-Run on the 2-stick setup (64 GB @ 5600 EXPO), build `fcb2e1aeba`, power limit 300 W, model `Qwen3.8-FN-NVFP4-DQ6_K.basalt`:
+Two models on the 2-stick setup (64 GB @ 5600 EXPO), build `fcb2e1aeba`, power limit 300 W, run 1:
 
 ```bash
 bin/basalt-bench --model models/Qwen3.8-FN-NVFP4-DQ6_K.basalt
+bin/basalt-bench --model models/Qwen3.8-FN-GSQ-RCO-abliterated-IQ3_S-Q8PLE.basalt
 ```
 
-| Test | Tokens/s | Accept % | Draft length |
-|---|---:|---:|---:|
-| pp16384 (prefill, 16,676 tokens) | 1166 | – | – |
-| tg conv (1,091 tokens) | 84 | 74.4 | 2.31 |
-| tg struct (7,230 tokens) | 129 | 98.6 | 6.91 |
-| tg prose (1,099 tokens) | 79 | 69.7 | 1.76 |
+| Test | NVFP4-DQ6_K | IQ3_S-Q8PLE |
+|---|---|---|
+| Weights loaded | 62.5 GiB in 26 s | 51.5 GiB in 22 s |
+| pp16384 prefill (16,676 tokens) | 1166 tok/s | 3919 tok/s |
+| tg conv | 84 tok/s (74.4 % accept, draft 2.31) | 123 tok/s (72.0 %, 2.09) |
+| tg struct | 129 tok/s (98.6 %, 6.91) | 202 tok/s (96.4 %, 6.55) |
+| tg prose | 79 tok/s (69.7 %, 1.76) | 122 tok/s (66.7 %, 1.75) |
 
-- Weights loaded in 26 s (62.5 GiB). The engine reports a 67.8 GiB model against 65.9 GiB free VRAM + RAM, so 2283 experts (5.9 GiB) are read from the SSD. It keeps the hottest 49.45 GiB in RAM, with a 6 GiB safety headroom.
-- Generation speed follows the accept rate: 129 tok/s at 98.6 % (structured output) against 79 tok/s at 69.7 % (prose).
-- Prefill of 1166 tok/s is below the ~3k tok/s in the table above. The prompt here is 16k tokens and this is run 1; measure on the second run, see above.
-- A smaller quant or more free RAM removes the SSD reads.
+- The NVFP4 model is 67.8 GiB against 65.9 GiB free VRAM + RAM. The engine reads 2283 experts (5.9 GiB) from the SSD while generating and keeps the hottest 49.45 GiB in RAM, with a 6 GiB safety headroom. The IQ3_S model printed no such warning.
+- The SSD reads are the likely reason for the gap: prefill is 3.4× and generation 1.5–1.6× faster with the smaller model, even though both prompts are the same length.
+- Generation speed follows the accept rate: 202 tok/s at 96.4 % (structured output) against 122 tok/s at 66.7 % (prose).
+- With 64 GB, a model that fits in memory beats the better quality of NVFP4. A smaller quant or more free RAM removes the SSD reads.
 
 Getting more of the model into VRAM:
 
