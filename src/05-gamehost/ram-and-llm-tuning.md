@@ -126,6 +126,26 @@ Findings:
 - NVFP4 quality is close to 8-bit; Q3 loses noticeably on code and long reasoning. For interactive use, NVFP4 is the better choice.
 - Measure prefill on the second run of the same prompt; the first run includes warm-up.
 
+### Benchmark: `basalt-bench`, 64 GB @ 5600
+
+Run on the 2-stick setup (64 GB @ 5600 EXPO), build `fcb2e1aeba`, power limit 300 W, model `Qwen3.8-FN-NVFP4-DQ6_K.basalt`:
+
+```bash
+bin/basalt-bench --model models/Qwen3.8-FN-NVFP4-DQ6_K.basalt
+```
+
+| Test | Tokens/s | Accept % | Draft length |
+|---|---:|---:|---:|
+| pp16384 (prefill, 16,676 tokens) | 1166 | – | – |
+| tg conv (1,091 tokens) | 84 | 74.4 | 2.31 |
+| tg struct (7,230 tokens) | 129 | 98.6 | 6.91 |
+| tg prose (1,099 tokens) | 79 | 69.7 | 1.76 |
+
+- Weights loaded in 26 s (62.5 GiB). The engine reports a 67.8 GiB model against 65.9 GiB free VRAM + RAM, so 2283 experts (5.9 GiB) are read from the SSD. It keeps the hottest 49.45 GiB in RAM, with a 6 GiB safety headroom.
+- Generation speed follows the accept rate: 129 tok/s at 98.6 % (structured output) against 79 tok/s at 69.7 % (prose).
+- Prefill of 1166 tok/s is below the ~3k tok/s in the table above. The prompt here is 16k tokens and this is run 1; measure on the second run, see above.
+- A smaller quant or more free RAM removes the SSD reads.
+
 Getting more of the model into VRAM:
 
 - Quantize the KV cache to 8 bit or shorten the context.
