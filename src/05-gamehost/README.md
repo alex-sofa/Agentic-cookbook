@@ -1,0 +1,5 @@
+# LLM and gaming machine
+
+Recipes for the AM5 desktop used for local LLMs and gaming: memory tuning, bandwidth measurement and the effect of RAM and quantization on token speed.
+
+- [RAM and LLM tuning on AM5](ram-and-llm-tuning.md)

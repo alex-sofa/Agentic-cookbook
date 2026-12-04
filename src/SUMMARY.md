@@ -20,6 +20,8 @@
   - [Setting up Basalt on Ubuntu](03-agents/basalt-ubuntu.md)
 - [Windows](04-windows/README.md)
   - [Classic context menu in Windows 11](04-windows/classic-context-menu.md)
+- [LLM and gaming machine](05-gamehost/README.md)
+  - [RAM and LLM tuning on AM5](05-gamehost/ram-and-llm-tuning.md)
 
 ---
 
