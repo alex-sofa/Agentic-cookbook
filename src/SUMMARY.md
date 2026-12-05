@@ -24,6 +24,7 @@
 - [LLM and gaming machine](05-gamehost/README.md)
   - [RAM and LLM tuning on AM5](05-gamehost/ram-and-llm-tuning.md)
   - [Autostart: running the engine in a tmux session at boot](05-gamehost/autostart.md)
+  - [Remote sleep and start over Wi-Fi](05-gamehost/remote-sleep-start.md)
 
 ---
 
