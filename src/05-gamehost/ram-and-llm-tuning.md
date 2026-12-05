@@ -115,13 +115,13 @@ Token generation depends on the share of the model in system RAM; with most weig
 | Format | RAM setup | Generation | Prefill |
 |---|---|---|---|
 | NVFP4 | 96 GB @ 4200 | ~80 tok/s | ~1k tok/s (likely cold run) |
-| NVFP4 | 64 GB @ 5600 | 70–80 tok/s | ~3k tok/s |
+| NVFP4 | 64 GB @ 5600 | 70–80 tok/s | ~1.5k tok/s |
 | Q3 | – | ~110 tok/s | ~3k tok/s |
 
 Findings:
 
 - The faster RAM gave no measurable generation gain for this model; only a small part sits in system RAM.
-- The RTX 5070 Ti has native FP4 tensor cores. NVFP4 prefill matches Q3 once warmed up.
+- The RTX 5070 Ti has native FP4 tensor cores. With 64 GB, NVFP4 prefill (~1.5k tok/s) is about half of Q3 (~3k tok/s); the NVFP4 model does not fit in memory, see the benchmark below.
 - NVFP4 (~4.5 bit/weight) generates slower than Q3 (~3.5 bit/weight): more bytes per token and more offload to RAM with 16 GB VRAM.
 - NVFP4 quality is close to 8-bit; Q3 loses noticeably on code and long reasoning. For interactive use, NVFP4 is the better choice.
 - Measure prefill on the second run of the same prompt; the first run includes warm-up.
