@@ -24,6 +24,7 @@
   - [OpenCode Code Mode vs. direct MCP tool calls](03-opencode/opencode-code-mode.md)
 - [Windows](04-windows/README.md)
   - [Classic context menu in Windows 11](04-windows/classic-context-menu.md)
+  - [SSH keys on Windows (command line)](04-windows/ssh-keys.md)
 - [Local LLM](05-local-llm/README.md)
   - [Setting up Basalt on Ubuntu](05-local-llm/basalt-ubuntu.md)
   - [RAM and LLM tuning on AM5](05-local-llm/ram-and-llm-tuning.md)
@@ -31,6 +32,8 @@
   - [Remote sleep and start over Wi-Fi](05-local-llm/remote-sleep-start.md)
 - [NAS](06-nas/README.md)
   - [Asustor NAS: HDD hibernation fix](06-nas/asustor-hdd-hibernation.md)
+- [Linux](07-linux/README.md)
+  - [SSH keys: create, distribute, log in](07-linux/ssh-keys.md)
 
 ---
 
