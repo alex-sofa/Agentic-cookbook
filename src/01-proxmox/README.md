@@ -1,10 +1,13 @@
 # Proxmox
 
-Recipes for hosting agents on Proxmox VE: choosing VM or LXC, sizing, storage and updates.
+Recipes for hosting agents on Proxmox VE: choosing VM or LXC, storage, updates and networking.
 
 - [Agent in a VM or an LXC?](vm-vs-lxc.md)
 - [Mounting a NAS share](nas-share.md)
 - [Mounting a NAS share in a privileged LXC with rclone](nas-share-rclone.md)
 - [Quick SMB mount, speed test and copy on the CLI](nas-share-cli.md)
 - [Keeping host, containers and VMs updated](updates.md)
-- [A transparent Tor gateway on Proxmox](tor-gateway.md)
+- [Networking](networking/README.md)
+  - [Isolating an agent VM without VLANs](networking/isolation-without-vlans.md)
+  - [Proxmox host not recognized by the FRITZ!Box](networking/fritzbox-lldp.md)
+  - [A transparent Tor gateway on Proxmox](networking/tor-gateway.md)

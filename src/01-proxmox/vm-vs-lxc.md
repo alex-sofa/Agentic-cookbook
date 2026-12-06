@@ -34,7 +34,7 @@ Sizing for Hermes: **2 vCPU, 2–4 GB RAM**. More only for browser tools or Dock
 
 ## The more realistic risk
 
-Not an escape, but abuse of what the agent is already allowed to do (e.g. via prompt injection): leaking API keys, reaching other LAN services, modifying mounted data. Counter it with [network isolation](../02-networking/isolation-without-vlans.md), budget-limited keys, read-only mounts and backups.
+Not an escape, but abuse of what the agent is already allowed to do (e.g. via prompt injection): leaking API keys, reaching other LAN services, modifying mounted data. Counter it with [network isolation](networking/isolation-without-vlans.md), budget-limited keys, read-only mounts and backups.
 
 ## References
 
