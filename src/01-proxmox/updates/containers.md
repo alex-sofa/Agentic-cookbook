@@ -7,7 +7,7 @@
 | Container | Install method | Update | Back up first |
 |---|---|---|---|
 | Jellyfin (LXC) | apt, from Jellyfin's repository | `apt update && apt -y upgrade` | `vzdump <CTID>` |
-| LiteLLM gateway (host `litellm`) | Docker Compose, with Postgres | `docker compose pull && docker compose up -d` | database dump |
+| LiteLLM gateway (host `litellm`) | Docker Compose quickstart, with Postgres | `docker compose -f docker-compose.quickstart.yml pull && docker compose -f docker-compose.quickstart.yml up -d` | `pg_dump` of the database |
 | Tor gateway (LXC) | apt | `apt update && apt -y upgrade` | `vzdump <CTID>` |
 
 Add a row for every new container, with the install method and the exact command.
@@ -26,24 +26,30 @@ pct exec <CTID> -- cat /etc/apt/sources.list.d/jellyfin.*
 
 ## LiteLLM gateway: Docker Compose
 
-The gateway runs as a Docker Compose project (litellm and Postgres) in `~/litellm-gateway`. Update by pulling new images and recreating the containers:
+The gateway runs from the Docker Compose quickstart (litellm and Postgres) in `~/litellm-gateway`. The image tag is `main-stable`, a moving tag, so an update means pulling the newer image and recreating the container. Run in the folder that contains `docker-compose.quickstart.yml` and `.env`:
 ```bash
-cd ~/litellm-gateway
-docker compose pull
-docker compose up -d
-docker image prune -f        # remove the old images
-docker compose ps            # all services running?
-docker compose logs --tail 50 litellm
+docker compose -f docker-compose.quickstart.yml pull
+docker compose -f docker-compose.quickstart.yml up -d
+```
+`up -d` recreates only the containers whose image changed. Models, keys and spend logs stay in the `postgres_data` volume, and LiteLLM runs any database migrations itself on start.
+
+**Before the upgrade**
+- Keep `.env` exactly as it is. A new `LITELLM_SALT_KEY` makes the credentials stored in the database unreadable.
+- Back up the database. Migrations are hard to undo:
+  ```bash
+  docker compose -f docker-compose.quickstart.yml exec db pg_dump -U litellm litellm > litellm-backup.sql
+  ```
+- Never use `docker compose down -v`. The `-v` deletes the volume and the data with it.
+
+**After the upgrade**
+```bash
+docker compose -f docker-compose.quickstart.yml logs -f litellm
+docker image prune    # optional: deletes the old image
 ```
 
-- Check the image tag in `docker-compose.yml`. A fixed version tag makes an update a deliberate step; a moving tag such as `latest` or `main-stable` changes with every pull.
-- LiteLLM migrates its database on start, so dump Postgres before a version change:
-  ```bash
-  docker compose exec <db-service> pg_dump -U <user> <database> > ~/litellm-backup.sql
-  ```
-  The service, user and database names are in `docker-compose.yml`.
-- The bulk LXC updater only updates the OS here, never the images.
-- Not verified against your compose file; confirm the project folder and service names.
+**Controlling when updates happen:** replace `main-stable` with a specific release tag from the LiteLLM GitHub releases, as the comment at the top of the compose file recommends. An update is then a change of the tag plus the same `pull` and `up -d`.
+
+The bulk LXC updater only updates the OS here, never the images.
 
 ## Tor gateway: apt
 
