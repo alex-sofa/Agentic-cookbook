@@ -10,6 +10,7 @@
   - [Mounting a NAS share in a privileged LXC with rclone](01-proxmox/nas-share-rclone.md)
   - [Quick SMB mount, speed test and copy on the CLI](01-proxmox/nas-share-cli.md)
   - [Keeping host, containers and VMs updated](01-proxmox/updates.md)
+  - [A transparent Tor gateway on Proxmox](01-proxmox/tor-gateway.md)
 - [Networking](02-networking/README.md)
   - [Isolating an agent VM without VLANs](02-networking/isolation-without-vlans.md)
   - [Proxmox host not recognized by the FRITZ!Box](02-networking/fritzbox-lldp.md)
