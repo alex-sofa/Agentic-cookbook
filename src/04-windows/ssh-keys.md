@@ -2,6 +2,8 @@
 
 **Problem:** Logging in to servers with a password is slow and weak. Windows has no `ssh-copy-id`.
 
+**Scenario:** A Windows PC is the client and a Linux VM (or any Linux server) is the target. Everything runs on the Windows side from the command line; the server needs only a normal SSH login with a password for the first copy.
+
 **Solution:** Use the OpenSSH client built into Windows 10 and 11 from `cmd` or PowerShell: create a key pair, copy the public key to the server with a one-line pipe, and log in with the private key. The same recipe for Linux is [SSH keys: create, distribute, log in](../07-linux/ssh-keys.md).
 
 The private key never leaves the PC. Only the public key (`.pub`) goes to servers.
@@ -54,7 +56,7 @@ PowerShell:
 Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub | ssh user@server "mkdir -p ~/.ssh && chmod 700 ~/.ssh && tr -d '\r' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ```
 
-`tr -d '\r'` removes the Windows line ending, which would otherwise make the key line invalid on the server. The server must run Linux or another system with a Unix shell.
+`tr -d '\r'` removes the Windows line ending, which would otherwise make the key line invalid on the server. The target must be a Linux VM or another system with a Unix shell. A Windows server needs a different procedure (the key goes into `administrators_authorized_keys`), which this recipe does not cover.
 
 ## 4. Log in
 
