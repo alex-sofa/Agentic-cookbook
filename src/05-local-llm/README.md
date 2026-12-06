@@ -6,3 +6,4 @@ Recipes for running LLMs locally on the AM5 desktop (also used for gaming): inst
 - [RAM and LLM tuning on AM5](ram-and-llm-tuning.md)
 - [Autostart: running the engine in a tmux session at boot](autostart.md)
 - [Remote sleep and start over Wi-Fi](remote-sleep-start.md)
+- [LiteLLM gateway: install and autostart](litellm-gateway.md)

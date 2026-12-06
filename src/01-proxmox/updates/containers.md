@@ -51,6 +51,8 @@ docker image prune    # optional: deletes the old image
 
 The bulk LXC updater only updates the OS here, never the images.
 
+Install and autostart of the gateway: [LiteLLM gateway: install and autostart](../../05-local-llm/litellm-gateway.md). After an image update, `sudo systemctl restart litellm-gateway` restarts it through the service.
+
 ## Tor gateway: apt
 
 The gateway container installs `tor` through apt, so the bulk updater and `apt upgrade` cover it. Restart Tor after an upgrade and run the checks from the [Tor gateway recipe](../networking/tor-gateway.md).

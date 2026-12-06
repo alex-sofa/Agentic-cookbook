@@ -30,6 +30,7 @@
   - [RAM and LLM tuning on AM5](05-local-llm/ram-and-llm-tuning.md)
   - [Autostart: running the engine in a tmux session at boot](05-local-llm/autostart.md)
   - [Remote sleep and start over Wi-Fi](05-local-llm/remote-sleep-start.md)
+  - [LiteLLM gateway: install and autostart](05-local-llm/litellm-gateway.md)
 - [NAS](06-nas/README.md)
   - [Asustor NAS: HDD hibernation fix](06-nas/asustor-hdd-hibernation.md)
 - [Linux](07-linux/README.md)
