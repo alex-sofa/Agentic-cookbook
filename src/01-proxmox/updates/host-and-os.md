@@ -19,13 +19,7 @@ Exclude CTs in `/etc/update-lxcs.conf`: `EXCLUDE=100,101`. Log: `/var/log/update
 
 Note: only the OS packages are updated. Apps installed from an apt repository (such as Jellyfin) are included; apps installed another way, for example as a Docker image or a downloaded binary, are not.
 
-### Single container: Jellyfin
-
-The Jellyfin LXC from the community scripts installs Jellyfin from Jellyfin's apt repository, so a normal upgrade updates it. From the Proxmox host:
-```
-pct exec <CTID> -- bash -c "apt update && apt -y upgrade"
-```
-Check first with `vzdump <CTID>`. A major Jellyfin upgrade can migrate the database; read the release notes. The same command works for any other container whose app comes from apt.
+Apps need their own update step, see [Updating specific containers](containers.md).
 
 ## VMs
 
