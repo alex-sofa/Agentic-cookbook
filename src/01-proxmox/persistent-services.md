@@ -4,6 +4,22 @@
 
 **Solution:** Run the service under systemd inside the container, enable it, and let Proxmox start the container at boot. Everything below applies to Ubuntu 25.04/25.10 containers.
 
+## 0. Check existing services
+
+Inside the container:
+
+```bash
+systemctl list-units --type=service --state=running      # what runs now
+systemctl list-unit-files --type=service --state=enabled # what starts at boot
+systemctl --failed                                       # what failed
+systemctl status ssh                                     # one service in detail
+systemctl cat ssh                                        # its unit file, incl. drop-ins
+journalctl -u ssh -b --no-pager | tail -20               # its log since boot
+ls /etc/systemd/system/                                  # your own units
+```
+
+`enabled` = starts at boot, `active` = running now. A service can be one without the other.
+
 ## 1. Start the container with the host
 
 On the Proxmox host (`CTID` = container ID):
@@ -113,6 +129,58 @@ pct reboot $CTID                         # container only
 pct exec $CTID -- systemctl is-active myservice
 pct exec $CTID -- systemctl --failed
 pct exec $CTID -- journalctl -u myservice -b --no-pager | tail -30
+```
+
+## Example: a new service end to end
+
+A small web server on port 8080 serving `/srv/www`, as a dedicated user. Paste as one block inside the container:
+
+```bash
+# 1. Check the name is free and the port is unused
+systemctl list-unit-files | grep -i demo-web || echo "name free"
+ss -tlnp | grep ':8080' || echo "port free"
+
+# 2. User and content
+sudo useradd --system --home /srv/www --shell /usr/sbin/nologin demo
+sudo mkdir -p /srv/www && echo hello | sudo tee /srv/www/index.html >/dev/null
+sudo chown -R demo: /srv/www
+
+# 3. Unit
+sudo tee /etc/systemd/system/demo-web.service >/dev/null <<'UNIT'
+[Unit]
+Description=Demo web server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=demo
+WorkingDirectory=/srv/www
+ExecStart=/usr/bin/python3 -m http.server 8080
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+# 4. Validate, load, enable, start
+systemd-analyze verify /etc/systemd/system/demo-web.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now demo-web
+
+# 5. Check
+systemctl is-enabled demo-web
+systemctl is-active demo-web
+curl -s localhost:8080
+journalctl -u demo-web -n 20 --no-pager
+```
+
+Remove it again:
+
+```bash
+sudo systemctl disable --now demo-web
+sudo rm /etc/systemd/system/demo-web.service
+sudo systemctl daemon-reload
 ```
 
 ## Notes
