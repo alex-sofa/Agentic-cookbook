@@ -9,6 +9,7 @@
   - [Mounting a NAS share](01-proxmox/nas-share.md)
   - [Mounting a NAS share in a privileged LXC with rclone](01-proxmox/nas-share-rclone.md)
   - [Quick SMB mount, speed test and copy on the CLI](01-proxmox/nas-share-cli.md)
+  - [Persistent services in an LXC (Ubuntu 25)](01-proxmox/persistent-services.md)
   - [Updates](01-proxmox/updates/README.md)
     - [Keeping host, containers and VMs updated](01-proxmox/updates/host-and-os.md)
     - [Updating specific containers](01-proxmox/updates/containers.md)

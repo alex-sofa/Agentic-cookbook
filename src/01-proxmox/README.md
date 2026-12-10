@@ -6,6 +6,7 @@ Recipes for hosting agents on Proxmox VE: choosing VM or LXC, storage, updates a
 - [Mounting a NAS share](nas-share.md)
 - [Mounting a NAS share in a privileged LXC with rclone](nas-share-rclone.md)
 - [Quick SMB mount, speed test and copy on the CLI](nas-share-cli.md)
+- [Persistent services in an LXC (Ubuntu 25)](persistent-services.md)
 - [Updates](updates/README.md)
   - [Keeping host, containers and VMs updated](updates/host-and-os.md)
   - [Updating specific containers](updates/containers.md)
