@@ -185,6 +185,7 @@ sudo systemctl daemon-reload
 
 ## Notes
 
+- Ready-made example for OpenCode: [OpenCode server as a service](../03-opencode/opencode-server-service.md).
 - Tmux or `nohup` is not persistence. For tmux sessions use a `Type=forking` unit, see [Autostart](../05-local-llm/autostart.md).
 - `crontab -e` with `@reboot` works for simple cases, but has no restart, logging or ordering.
 - A service that exits immediately after start is `Type=oneshot` with `RemainAfterExit=yes`, not `simple`.

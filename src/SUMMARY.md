@@ -23,6 +23,7 @@
 - [OpenCode](03-opencode/README.md)
   - [OpenCode permissions for MCP tools](03-opencode/opencode-permissions.md)
   - [OpenCode Code Mode vs. direct MCP tool calls](03-opencode/opencode-code-mode.md)
+  - [OpenCode server as a service on a VM or LXC](03-opencode/opencode-server-service.md)
 - [Windows](04-windows/README.md)
   - [Classic context menu in Windows 11](04-windows/classic-context-menu.md)
   - [SSH keys on Windows (command line)](04-windows/ssh-keys.md)
