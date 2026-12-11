@@ -2,7 +2,7 @@
 
 **Problem:** `opencode serve` runs in a shell and stops at logout or reboot.
 
-**Solution:** Run it as a systemd service under a dedicated user, with the password in an environment file. Tested layout: Ubuntu 25, OpenCode installed per user in `~/.opencode/bin`.
+**Solution:** Run it as a systemd service under a dedicated user, with the password in an environment file. Assumes Ubuntu 25 and OpenCode installed per user in `~/.opencode/bin`.
 
 ## Steps
 
