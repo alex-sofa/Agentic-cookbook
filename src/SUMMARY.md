@@ -25,6 +25,8 @@
   - [OpenCode Code Mode vs. direct MCP tool calls](03-opencode/opencode-code-mode.md)
   - [OpenCode server as a service on a VM or LXC](03-opencode/opencode-server-service.md)
   - [OpenCode: high CPU and RAM, disable snapshots](03-opencode/opencode-high-cpu-ram.md)
+  - [OpenCode V1 and V2: providers, keys and migration](03-opencode/opencode-v1-v2-providers-keys.md)
+  - [VS Code Chat: providers, keys and MCP configuration](03-opencode/vscode-chat-providers-keys-mcp.md)
 - [Windows](04-windows/README.md)
   - [Classic context menu in Windows 11](04-windows/classic-context-menu.md)
   - [SSH keys on Windows (command line)](04-windows/ssh-keys.md)
@@ -38,6 +40,7 @@
   - [Asustor NAS: HDD hibernation fix](06-nas/asustor-hdd-hibernation.md)
 - [Linux](07-linux/README.md)
   - [SSH keys: create, distribute, log in](07-linux/ssh-keys.md)
+  - [Gaming Linux: start X and Steam over SSH for streaming](07-linux/steam-remote-start.md)
 
 ---
 
